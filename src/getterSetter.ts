@@ -9,8 +9,16 @@ class BankAccount {
     this.userName = userName;
   }
 
-  getBalance(b: number) {
-    return (this._balance += b);
+  // addBalance(b: number) {
+  //   this._balance += b;
+  // }
+
+  set addBalance(digit: number) {
+    this._balance += digit;
+  }
+
+  get getBalance() {
+    return this._balance;
   }
 }
 
@@ -21,4 +29,5 @@ class StudentBankAccount extends BankAccount {
 }
 
 const tamimAccount = new BankAccount(2333, 500, "tamim");
-console.log(tamimAccount.getBalance(500));
+tamimAccount.addBalance = 500;
+console.log(tamimAccount.getBalance);
